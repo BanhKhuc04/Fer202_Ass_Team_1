@@ -1,0 +1,34 @@
+.header {
+  height: 72px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4%; background: white; box-shadow: 0 2px 10px #00000012;
+}
+.header__brand img { width: 115px; display: block; }
+.header__menu { display: flex; align-items: center; gap: 24px; }
+.header__menu a:hover { color: #e84b2c; }
+.account-menu { position: relative; }
+.account-menu__button {
+  display: flex; align-items: center; gap: 9px; padding: 6px 10px;
+  color: #282828; background: transparent; text-align: left;
+}
+.account-menu__button small, .account-menu__button strong { display: block; }
+.account-menu__button small { color: #777; font-size: 11px; }
+.account-menu__avatar {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  color: white; background: #e84b2c; border-radius: 50%; font-weight: bold;
+}
+.account-menu__dropdown {
+  position: absolute; z-index: 20; top: calc(100% + 10px); right: 0;
+  width: 210px; padding: 8px; background: white; border-radius: 10px;
+  box-shadow: 0 8px 30px #0003;
+}
+.account-menu__dropdown a, .account-menu__dropdown button {
+  display: block; width: 100%; padding: 11px; color: #282828;
+  background: transparent; text-align: left;
+}
+.account-menu__dropdown a:hover, .account-menu__dropdown button:hover {
+  color: #e84b2c; background: #fff3ee;
+}
+@media (max-width: 650px) {
+  .header { height: auto; padding: 14px 4%; align-items: flex-start; }
+  .header__menu { gap: 10px; flex-direction: column; align-items: flex-end; }
+}

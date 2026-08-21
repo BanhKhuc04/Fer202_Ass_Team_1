@@ -1,0 +1,15 @@
+.product-card {
+  overflow: hidden; background: white; border-radius: 14px;
+  box-shadow: 0 5px 20px #00000012; transition: transform .2s;
+}
+.product-card:hover { transform: translateY(-4px); }
+.product-card > img { width: 100%; height: 190px; object-fit: cover; }
+.product-card__body { padding: 16px; }
+.product-card__category { margin: 0; color: #777; font-size: 14px; }
+.product-card h3 { height: 44px; margin: 8px 0; }
+.product-card strong { color: #e84b2c; }
+.product-card__stock { margin: 8px 0 0; color: #388e3c; font-size: 13px; }
+.product-card__stock.out { color: #b42318; }
+.product-card button:disabled { cursor: not-allowed; background: #aaa; }
+.product-card__actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.product-card__actions a { color: #e84b2c; }

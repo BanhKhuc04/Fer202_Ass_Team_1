@@ -1,0 +1,42 @@
+.account-page { display: grid; grid-template-columns: 240px 1fr; gap: 30px; padding: 45px 0; }
+.account-sidebar { align-self: start; overflow: hidden; background: white; border-radius: 14px; }
+.account-sidebar__user { display: flex; align-items: center; gap: 12px; padding: 20px; border-bottom: 1px solid #eee; }
+.account-sidebar__user > span {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  color: white; background: #e84b2c; border-radius: 50%; font-size: 20px;
+}
+.account-sidebar__user small, .account-sidebar__user strong { display: block; }
+.account-sidebar button {
+  width: 100%; padding: 15px 20px; color: #333; background: white;
+  border-radius: 0; text-align: left;
+}
+.account-sidebar button.active { color: #e84b2c; background: #fff0eb; border-left: 4px solid #e84b2c; }
+.account-content h1 { margin-top: 0; }
+.profile-form { max-width: 650px; }
+.profile-form label { display: grid; gap: 7px; }
+.profile-form input:disabled { color: #888; background: #f2f2f2; }
+.order-list { display: grid; gap: 14px; }
+.order-card {
+  display: grid; grid-template-columns: 1.5fr 120px 80px 130px 120px;
+  align-items: center; gap: 12px; padding: 20px; background: white; border-radius: 12px;
+}
+.order-card small { display: block; margin-top: 5px; color: #777; }
+.order-card a { color: #e84b2c; }
+.order-status {
+  width: fit-content; padding: 7px 11px; color: #a43820;
+  background: #ffe8df; border-radius: 20px; font-size: 14px;
+}
+.empty-orders { padding: 60px; background: white; border-radius: 14px; text-align: center; }
+.order-detail { padding: 45px 0; }
+.order-detail > a { color: #e84b2c; }
+.order-detail__heading { display: flex; justify-content: space-between; align-items: center; margin: 25px 0; }
+.order-detail__layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px; }
+.order-products, .delivery-card { padding: 25px; background: white; border-radius: 14px; }
+.order-product { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #eee; }
+.order-product small { display: block; margin-top: 6px; color: #777; }
+.order-total { display: flex; justify-content: space-between; padding-top: 20px; font-size: 20px; }
+.order-total strong { color: #e84b2c; }
+@media (max-width: 850px) {
+  .account-page, .order-detail__layout { grid-template-columns: 1fr; }
+  .order-card { grid-template-columns: 1fr 1fr; }
+}
