@@ -37,12 +37,16 @@ function Dashboard() {
     orders
       .filter((order) => order.status !== "Đã hủy")
       .forEach((order) => {
-        const day = new Date(order.createdAt).toLocaleDateString("vi-VN");
-        map[day] = (map[day] || 0) + Number(order.total);
+        // Dùng key ISO yyyy-mm-dd để sort chính xác, tránh parse lại chuỗi đã định dạng vi-VN.
+        const isoDay = order.createdAt.slice(0, 10);
+        if (!map[isoDay]) {
+          map[isoDay] = { revenue: 0, label: new Date(order.createdAt).toLocaleDateString("vi-VN") };
+        }
+        map[isoDay].revenue += Number(order.total);
       });
     return Object.entries(map)
-      .map(([day, revenue]) => ({ day, revenue }))
-      .sort((a, b) => new Date(a.day.split("/").reverse().join("-")) - new Date(b.day.split("/").reverse().join("-")));
+      .sort(([isoDayA], [isoDayB]) => isoDayA.localeCompare(isoDayB))
+      .map(([, { label, revenue }]) => ({ day: label, revenue }));
   }, [orders]);
 
   // Top 5 sản phẩm bán chạy theo tổng số lượng đã bán.
