@@ -10,6 +10,7 @@ button, .button {
 .container { width: min(1180px, 92%); margin: 0 auto; }
 .message { padding: 30px; text-align: center; }
 .message--error { color: #b42318; background: #fee4e2; }
+.message--success { color: #067647; background: #dcfae6; }
 .form-card {
   display: grid; gap: 14px; padding: 24px; background: white;
   border-radius: 14px; box-shadow: 0 5px 20px #00000012;

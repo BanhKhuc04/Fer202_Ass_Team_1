@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./components/customer/Home";
+import Wishlist from "./components/customer/Wishlist";
 import ProductDetail from "./components/customer/ProductDetail";
 import Cart from "./components/customer/Cart";
 import Login from "./components/customer/Login";
@@ -14,6 +15,7 @@ import ProductManager from "./components/admin/ProductManager";
 import ProductForm from "./components/admin/ProductForm";
 import CustomerManager from "./components/admin/CustomerManager";
 import OrderManager from "./components/admin/OrderManager";
+import ReviewManager from "./components/admin/ReviewManager";
 
 function App() {
   return (
@@ -27,6 +29,7 @@ function App() {
             <Header />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/products/:id" element={<ProductDetail />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/account" element={<Account />} />
@@ -46,6 +49,7 @@ function App() {
           <Route path="products/edit/:id" element={<ProductForm />} />
           <Route path="customers" element={<CustomerManager />} />
           <Route path="orders" element={<OrderManager />} />
+          <Route path="reviews" element={<ReviewManager />} />
         </Route>
       </Route>
     </Routes>

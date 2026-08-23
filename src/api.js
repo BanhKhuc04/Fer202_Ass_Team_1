@@ -28,4 +28,12 @@ export const addOrder = (order) => api.post("/orders", order);
 export const updateOrder = (id, order) => api.put(`/orders/${id}`, order);
 export const deleteOrder = (id) => api.delete(`/orders/${id}`);
 
+// Review API
+export const getReviews = () => api.get("/reviews");
+export const getReviewsByProduct = (productId) =>
+  api.get("/reviews", { params: { productId } });
+export const addReview = (review) => api.post("/reviews", review);
+export const updateReview = (id, review) => api.put(`/reviews/${id}`, review);
+export const deleteReview = (id) => api.delete(`/reviews/${id}`);
+
 export default api;

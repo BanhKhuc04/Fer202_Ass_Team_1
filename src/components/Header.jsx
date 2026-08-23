@@ -22,6 +22,7 @@ function Header() {
 
       <nav className="header__menu">
         <Link to="/">Trang chủ</Link>
+        <Link to="/wishlist">Yêu thích</Link>
         <Link to="/cart">Giỏ hàng</Link>
         {user?.role === "admin" && <Link to="/admin">Quản trị</Link>}
         {user ? (

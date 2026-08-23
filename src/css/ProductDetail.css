@@ -1,4 +1,14 @@
-.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; padding: 60px 0; }
+.detail { padding: 60px 0; }
+.detail__main { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
 .detail img { width: 100%; max-height: 480px; object-fit: cover; border-radius: 16px; }
 .detail h2 { color: #e84b2c; }
-@media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .detail__main { grid-template-columns: 1fr; } }
+
+.detail__rating { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: #666; }
+
+.detail__reviews { margin-top: 50px; border-top: 1px solid #eee; padding-top: 30px; }
+.review-list { display: flex; flex-direction: column; gap: 16px; margin: 20px 0 30px; }
+.review-item { padding: 14px 18px; background: #faf7f5; border-radius: 10px; }
+.review-item__head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.review-form { max-width: 480px; }
+.review-form textarea { min-height: 90px; }

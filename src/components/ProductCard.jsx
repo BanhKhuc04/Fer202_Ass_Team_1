@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { isInWishlist, toggleWishlist } from "../utils/wishlistStorage";
 import "../css/ProductCard.css";
 
 const getImage = (path = "") => {
@@ -7,8 +9,23 @@ const getImage = (path = "") => {
 };
 
 function ProductCard({ product, onAddToCart }) {
+  const [liked, setLiked] = useState(isInWishlist(product.id));
+
+  const handleToggleWishlist = () => {
+    toggleWishlist(product.id);
+    setLiked((prev) => !prev);
+  };
+
   return (
     <article className="product-card">
+      <button
+        type="button"
+        className={liked ? "product-card__heart liked" : "product-card__heart"}
+        onClick={handleToggleWishlist}
+        aria-label="Thêm vào yêu thích"
+      >
+        {liked ? "♥" : "♡"}
+      </button>
       <img src={getImage(product.img)} alt={product.title} />
       <div className="product-card__body">
         <p className="product-card__category">{product.category}</p>

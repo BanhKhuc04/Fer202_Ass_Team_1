@@ -8,7 +8,7 @@
       "category": "Món mặn",
       "price": 200000,
       "desc": "Một Món chay ngon miệng với nấm đùi gà thái chân hương, xào săn với lửa và thật nhiều tỏi băm, nêm nếm với mắm và nước tương chay, món ngon đưa cơm và rất dễ ăn cả cho người lớn và trẻ nhỏ.",
-      "quantity": 20
+      "quantity": 19
     },
     {
       "id": 2,
@@ -18,7 +18,7 @@
       "category": "Món mặn",
       "price": 180000,
       "desc": "Rau củ quả theo mùa tươi mới xào với nước mắm chay, gia vị để giữ được hương vị ngọt tươi nguyên thủy của rau củ, một món nhiều vitamin và chất khoáng, rất dễ ăn.",
-      "quantity": 20
+      "quantity": 19
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@
       "category": "Món mặn",
       "price": 180000,
       "desc": "Rau củ quả theo mùa tươi mới xào với nước mắm chay, gia vị để giữ được hương vị ngọt tươi nguyên thủy của rau củ, một món nhiều vitamin và chất khoáng, rất dễ ăn.",
-      "quantity": 20
+      "quantity": 19
     },
     {
       "id": 4,
@@ -617,6 +617,14 @@
       "role": "customer",
       "active": true,
       "id": 3
+    },
+    {
+      "name": "Hoai",
+      "email": "customer@gmail.com",
+      "password": "123456",
+      "role": "customer",
+      "active": true,
+      "id": 4
     }
   ],
   "orders": [
@@ -638,6 +646,106 @@
       "id": 2,
       "userId": 3,
       "email": "tuktuk@gmail.com"
+    },
+    {
+      "name": "Hoai",
+      "phone": "0393524573",
+      "address": "Đông anh - Hà Nội",
+      "userId": 4,
+      "email": "customer@gmail.com",
+      "items": [
+        {
+          "id": 2,
+          "title": "Rau xào ngũ sắc",
+          "price": 180000,
+          "quantity": 1,
+          "img": "./src/images/products/rau-xao-ngu-sac.png"
+        },
+        {
+          "id": 1,
+          "title": "Nấm đùi gà xào cháy tỏi",
+          "price": 200000,
+          "quantity": 1,
+          "img": "./src/images/products/nam-dui-ga-chay-toi.jpeg"
+        },
+        {
+          "id": 3,
+          "title": "Bánh lava phô mai nướng",
+          "price": 180000,
+          "quantity": 1,
+          "img": "./src/images/products/banh_lava_pho_mai_nuong.jpeg"
+        }
+      ],
+      "total": 560000,
+      "status": "Hoàn thành",
+      "createdAt": "2026-08-23T05:54:56.990Z",
+      "id": 3
+    },
+    {
+      "name": "Hoai",
+      "phone": "0393524573",
+      "address": "Đông anh - Hà Nội",
+      "userId": 4,
+      "email": "customer@gmail.com",
+      "items": [
+        {
+          "id": 2,
+          "title": "Rau xào ngũ sắc",
+          "price": 180000,
+          "quantity": 1,
+          "img": "./src/images/products/rau-xao-ngu-sac.png"
+        },
+        {
+          "id": 1,
+          "title": "Nấm đùi gà xào cháy tỏi",
+          "price": 200000,
+          "quantity": 1,
+          "img": "./src/images/products/nam-dui-ga-chay-toi.jpeg"
+        },
+        {
+          "id": 3,
+          "title": "Bánh lava phô mai nướng",
+          "price": 180000,
+          "quantity": 1,
+          "img": "./src/images/products/banh_lava_pho_mai_nuong.jpeg"
+        }
+      ],
+      "total": 560000,
+      "status": "Hoàn thành",
+      "createdAt": "2026-08-23T05:54:56.990Z",
+      "id": 4
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "productId": 1,
+      "userId": 3,
+      "userName": "son",
+      "rating": 5,
+      "comment": "Món ngon, giao nhanh.",
+      "approved": true,
+      "createdAt": "2026-07-01T03:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "productId": 1,
+      "userId": 3,
+      "userName": "son",
+      "rating": 4,
+      "comment": "Vị hơi mặn nhưng vẫn ổn.",
+      "approved": true,
+      "createdAt": "2026-07-05T03:00:00.000Z"
+    },
+    {
+      "productId": 2,
+      "userId": 3,
+      "userName": "son",
+      "rating": 4,
+      "comment": "ngon vl",
+      "approved": true,
+      "createdAt": "2026-08-23T05:52:37.257Z",
+      "id": 3
     }
   ]
 }

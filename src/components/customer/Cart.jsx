@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addOrder, getProducts, updateProduct } from "../../api";
+import { getCart, saveCart as persistCart, clearCart } from "../../utils/cartStorage";
 import "../../css/Cart.css";
 
 function Cart() {
   const navigate = useNavigate();
   const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-  const [cart, setCart] = useState(
-    JSON.parse(localStorage.getItem("cart") || "[]")
-  );
+  const [cart, setCart] = useState(getCart());
   const [customer, setCustomer] = useState({
     name: currentUser?.name || "",
     phone: currentUser?.phone || "",
@@ -17,7 +16,7 @@ function Cart() {
 
   const saveCart = (newCart) => {
     setCart(newCart);
-    localStorage.setItem("cart", JSON.stringify(newCart));
+    persistCart(newCart);
   };
 
   const changeQuantity = (id, quantity) => {
@@ -77,7 +76,7 @@ function Cart() {
       status: "Chờ xác nhận",
       createdAt: new Date().toISOString(),
     });
-    localStorage.removeItem("cart");
+    clearCart();
     alert("Đặt hàng thành công.");
     navigate("/account?tab=orders");
   };

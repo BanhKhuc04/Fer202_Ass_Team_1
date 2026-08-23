@@ -17,6 +17,7 @@ function AdminLayout() {
         <Link to="/admin/products">Sản phẩm</Link>
         <Link to="/admin/customers">Khách hàng</Link>
         <Link to="/admin/orders">Đơn hàng</Link>
+        <Link to="/admin/reviews">Đánh giá</Link>
         <Link to="/">Xem cửa hàng</Link>
         <button onClick={logout}>Đăng xuất</button>
       </aside>

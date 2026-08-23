@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "../../api";
+import { getCart, saveCart } from "../../utils/cartStorage";
 import ProductCard from "../ProductCard";
 import Loading from "../Loading";
 import Pagination from "../Pagination";
@@ -31,7 +32,7 @@ function Home() {
   );
 
   const addToCart = (product) => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const cart = getCart();
     const oldItem = cart.find((item) => item.id === product.id);
     if (oldItem && oldItem.quantity >= product.quantity) {
       return alert(`Món này chỉ còn ${product.quantity} phần.`);
@@ -41,7 +42,7 @@ function Home() {
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         )
       : [...cart, { ...product, stock: product.quantity, quantity: 1 }];
-    localStorage.setItem("cart", JSON.stringify(newCart));
+    saveCart(newCart);
     alert("Đã thêm món ăn vào giỏ hàng.");
   };
 
